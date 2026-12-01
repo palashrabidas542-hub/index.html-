@@ -1,0 +1,357 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Puzzle World - Play & Win</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#10152b;
+  color:white;
+}
+header{
+  background:#20294b;
+  padding:18px;
+  text-align:center;
+}
+header h1{color:#ffd54a;margin:5px}
+nav{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:10px;
+  padding:14px;
+  background:#151d39;
+}
+button,.navbtn{
+  background:#6c50ef;
+  border:0;
+  color:white;
+  padding:11px 17px;
+  border-radius:9px;
+  cursor:pointer;
+  font-weight:bold;
+}
+button:hover,.navbtn:hover{background:#927cff}
+main{padding:20px;max-width:1100px;margin:auto}
+.page{display:none}
+.page.active{display:block}
+h2{color:#ffd54a}
+.games{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+  gap:15px;
+}
+.game{
+  background:#20294b;
+  padding:20px 10px;
+  text-align:center;
+  border-radius:14px;
+  border:1px solid #39466e;
+}
+.game h3{font-size:17px}
+.levels{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:10px;
+  max-width:450px;
+}
+.levels button{padding:15px 5px}
+.locked{background:#555!important;cursor:not-allowed}
+.panel{
+  background:#20294b;
+  padding:22px;
+  border-radius:14px;
+  margin-top:18px;
+}
+input,textarea{
+  display:block;
+  width:100%;
+  padding:12px;
+  margin:12px 0;
+  border:0;
+  border-radius:8px;
+}
+footer{
+  text-align:center;
+  padding:25px;
+  background:#20294b;
+  margin-top:30px;
+  color:#ccc;
+}
+.small{color:#b9c3e3;font-size:14px}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🧩 PUZZLE WORLD</h1>
+  <p>Play Games • Complete Levels • Have Fun</p>
+</header>
+
+<nav>
+  <button onclick="showPage('home')">Home</button>
+  <button onclick="showPage('about')">About Us</button>
+  <button onclick="showPage('contact')">Contact Us</button>
+  <button onclick="showPage('privacy')">Privacy Policy</button>
+</nav>
+
+<main>
+
+<!-- HOME PAGE -->
+<section id="home" class="page active">
+  <h2>🎮 Welcome to Puzzle World</h2>
+  <p>Choose your favourite puzzle game and start playing!</p>
+
+  <div class="games" id="gameList"></div>
+
+  <div class="panel">
+    <h3>🏆 Your Progress</h3>
+    <p id="progress">Loading progress...</p>
+  </div>
+</section>
+
+<!-- LEVEL PAGE -->
+<section id="levelPage" class="page">
+  <button onclick="showPage('home')">← Back Home</button>
+  <h2 id="gameTitle">Choose Level</h2>
+  <p>Complete levels one by one to unlock the next level.</p>
+  <div class="levels" id="levelList"></div>
+</section>
+
+<!-- GAME PAGE -->
+<section id="playPage" class="page">
+  <button onclick="showPage('levelPage')">← Back to Levels</button>
+  <div class="panel">
+    <h2 id="playTitle">Puzzle Game</h2>
+    <p id="levelNumber"></p>
+    <h3 id="question"></h3>
+    <input id="answer" placeholder="Enter your answer">
+    <button onclick="checkAnswer()">Submit Answer</button>
+    <p id="message"></p>
+  </div>
+</section>
+
+<!-- ABOUT US -->
+<section id="about" class="page">
+  <h2>About Us</h2>
+  <div class="panel">
+    <h3>Welcome to Puzzle World!</h3>
+    <p>
+      Puzzle World is an online puzzle gaming website.
+      Our goal is to provide fun, interesting and challenging
+      puzzle games for players.
+    </p>
+    <p>
+      Players can enjoy different puzzles, complete levels
+      and improve their problem-solving skills.
+    </p>
+  </div>
+</section>
+
+<!-- CONTACT US -->
+<section id="contact" class="page">
+  <h2>Contact Us</h2>
+  <div class="panel">
+    <p>Have a question or suggestion? Contact us.</p>
+    <form onsubmit="sendMessage(event)">
+      <input id="name" placeholder="Your Name" required>
+      <input id="email" type="email" placeholder="Your Email" required>
+      <textarea id="messageText" placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+    <p class="small">
+      Replace the example email in the code with your real contact email.
+    </p>
+  </div>
+</section>
+
+<!-- PRIVACY POLICY -->
+<section id="privacy" class="page">
+  <h2>Privacy Policy</h2>
+  <div class="panel">
+    <h3>Privacy Policy - Puzzle World</h3>
+    <p><b>1. Information:</b> Our games save level progress in your
+    browser using local storage.</p>
+
+    <p><b>2. Personal Information:</b> Do not enter sensitive
+    personal information into the games.</p>
+
+    <p><b>3. Cookies:</b> Third-party services may use cookies
+    if they are added to this website.</p>
+
+    <p><b>4. Advertising:</b> If Google AdSense is added in the
+    future, Google may use cookies or similar technologies
+    according to its policies.</p>
+
+    <p><b>5. Children's Privacy:</b> Parents should supervise
+    children's use of online services.</p>
+
+    <p><b>6. Changes:</b> This policy may be updated when
+    website features change.</p>
+
+    <p><b>7. Contact:</b> Contact us through our Contact Us page
+    for privacy questions.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>© 2026 Puzzle World. All Rights Reserved.</p>
+  <p>
+    <a href="#" onclick="showPage('about');return false;">About Us</a> |
+    <a href="#" onclick="showPage('contact');return false;">Contact Us</a> |
+    <a href="#" onclick="showPage('privacy');return false;">Privacy Policy</a>
+  </p>
+</footer>
+
+<script>
+const games = [
+ {name:"Number Puzzle",q:["What is 2 + 3?","What is 5 + 5?","What is 10 - 4?"]},
+ {name:"Word Puzzle",q:["Opposite of HOT?","Opposite of BIG?","A word that rhymes with CAT?"]},
+ {name:"Math Challenge",q:["What is 3 x 3?","What is 20 / 4?","What is 12 + 8?"]},
+ {name:"Brain Teaser",q:["How many days are in a week?","How many legs does a spider have?","How many months are in a year?"]},
+ {name:"Memory Puzzle",q:["Remember: RED, BLUE, GREEN. What is the first colour?","Remember: CAT, DOG, COW. What is the second animal?","Remember: ONE, TWO, THREE. What is the last word?"]},
+ {name:"Shape Puzzle",q:["How many sides does a triangle have?","How many sides does a square have?","How many corners does a rectangle have?"]},
+ {name:"Logic Puzzle",q:["What comes after 2, 4, 6?","What comes after 5, 10, 15?","What comes after 1, 3, 5?"]},
+ {name:"Quick Quiz",q:["Which planet do we live on?","Which star lights our day?","Which animal is called the king of the jungle?"]},
+ {name:"Color Puzzle",q:["What colour is the sky on a clear day?","What colour do red and white make?","What colour are most leaves?"]},
+ {name:"Find the Number",q:["Find the missing number: 1, 2, __, 4","Find the missing number: 5, 6, __, 8","Find the missing number: 10, __, 12"]},
+ {name:"Alphabet Puzzle",q:["Which letter comes after A?","Which letter comes after M?","Which letter comes before Z?"]},
+ {name:"Animal Puzzle",q:["Which animal says MEOW?","Which animal gives us milk?","Which animal has a long trunk?"]},
+ {name:"Science Puzzle",q:["What do plants need from the sun?","What is H2O commonly called?","What force pulls things down?"]},
+ {name:"Riddle Game",q:["What has hands but cannot clap?","What has a face and two hands but no arms?","What gets wetter as it dries?"]},
+ {name:"Final Challenge",q:["What is 7 + 8?","What is 9 x 2?","What is 100 - 25?"]}
+];
+
+const answers = [
+ ["5","10","6"],
+ ["cold","small","bat"],
+ ["9","5","20"],
+ ["7","8","12"],
+ ["red","dog","three"],
+ ["3","4","4"],
+ ["8","20","7"],
+ ["earth","sun","lion"],
+ ["blue","pink","green"],
+ ["3","7","11"],
+ ["b","n","y"],
+ ["cat","cow","elephant"],
+ ["light","water","gravity"],
+ ["clock","clock","towel"],
+ ["15","18","75"]
+];
+
+let currentGame=0;
+let currentLevel=0;
+
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ window.scrollTo(0,0);
+ if(id==="home") updateProgress();
+}
+
+function getProgress(){
+ return JSON.parse(localStorage.getItem("puzzleProgress")||"{}");
+}
+
+function saveProgress(game,level){
+ const data=getProgress();
+ data[game]=Math.max(data[game]||0,level+1);
+ localStorage.setItem("puzzleProgress",JSON.stringify(data));
+}
+
+function updateProgress(){
+ const data=getProgress();
+ let total=0;
+ Object.values(data).forEach(v=>total+=v);
+ document.getElementById("progress").innerText=
+ "Completed levels: "+total+" / 45";
+}
+
+function createGames(){
+ const list=document.getElementById("gameList");
+ games.forEach((game,i)=>{
+  const card=document.createElement("div");
+  card.className="game";
+  card.innerHTML="<h3>🧩 "+game.name+"</h3><button>Play Now</button>";
+  card.querySelector("button").onclick=()=>openGame(i);
+  list.appendChild(card);
+ });
+ updateProgress();
+}
+
+function openGame(index){
+ currentGame=index;
+ document.getElementById("gameTitle").innerText=games[index].name;
+ const list=document.getElementById("levelList");
+ list.innerHTML="";
+ const progress=getProgress();
+ const unlocked=progress[index]||0;
+
+ games[index].q.forEach((q,i)=>{
+  const b=document.createElement("button");
+  b.innerText="Level "+(i+1);
+  if(i>=unlocked && i>0){
+   b.className="locked";
+   b.innerText+=" 🔒";
+   b.disabled=true;
+  }
+  b.onclick=()=>playLevel(i);
+  list.appendChild(b);
+ });
+ showPage("levelPage");
+}
+
+function playLevel(level){
+ currentLevel=level;
+ document.getElementById("playTitle").innerText=games[currentGame].name;
+ document.getElementById("levelNumber").innerText="Level "+(level+1);
+ document.getElementById("question").innerText=games[currentGame].q[level];
+ document.getElementById("answer").value="";
+ document.getElementById("message").innerText="";
+ showPage("playPage");
+}
+
+function checkAnswer(){
+ const user=document.getElementById("answer").value.trim().toLowerCase();
+ const correct=answers[currentGame][currentLevel].toLowerCase();
+ const message=document.getElementById("message");
+
+ if(user===correct){
+  saveProgress(currentGame,currentLevel);
+  message.innerText="🎉 Correct Answer! Level Completed!";
+  setTimeout(()=>{
+   openGame(currentGame);
+  },1200);
+ }else{
+  message.innerText="❌ Wrong Answer! Try Again.";
+ }
+}
+
+function sendMessage(event){
+ event.preventDefault();
+ const subject=encodeURIComponent("Puzzle World Contact");
+ const body=encodeURIComponent(
+ "Name: "+document.getElementById("name").value+
+ "\nEmail: "+document.getElementById("email").value+
+ "\nMessage: "+document.getElementById("messageText").value
+ );
+ // Change this example address to your own email.
+ window.location.href="mailto:your-email@example.com?subject="+subject+"&body="+body;
+}
+
+createGames();
+</script>
+
+</body>
+                                </html>
+                                
